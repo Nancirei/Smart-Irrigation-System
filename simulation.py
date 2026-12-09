@@ -63,7 +63,7 @@ class SmartIrrigation:
 
     def update_simulation(self):
         with self.lock:
-            # Simulasi perubahan sensor lingkungan
+     
             self.data["temperature"] = round(
                 max(20, min(40,
                     self.data["temperature"] + random.uniform(-0.3, 0.3)
@@ -76,7 +76,7 @@ class SmartIrrigation:
                 )), 1
             )
 
-            # Perubahan kelembapan tanah
+    
             if self.data["pump"]:
                 self.data["soil_moisture"] += random.uniform(1.0, 2.5)
                 self.data["water_usage"] += 0.15
@@ -87,7 +87,7 @@ class SmartIrrigation:
                 max(10, min(100, self.data["soil_moisture"])), 1
             )
 
-            # Analisis AI
+  
             ai_result = predict_irrigation(
                 self.data["soil_moisture"],
                 self.data["temperature"],
@@ -96,14 +96,12 @@ class SmartIrrigation:
 
             self.data["ai"] = ai_result
 
-            # Kendali otomatis hanya aktif dalam mode AUTO
             if self.data["mode"] == "AUTO":
                 if ai_result["decision"] == "NEED WATER":
                     self.set_pump_internal(True)
                 else:
                     self.set_pump_internal(False)
 
-            # Kondisi tanaman
             if self.data["soil_moisture"] <= 35:
                 self.data["plant_condition"] = "NEEDS WATER"
             elif self.data["soil_moisture"] >= 65:
@@ -111,13 +109,13 @@ class SmartIrrigation:
             else:
                 self.data["plant_condition"] = "NORMAL"
 
-            # Tampilan LCD simulasi
+
             self.data["lcd"] = (
                 f"Soil: {self.data['soil_moisture']}% | "
                 f"Pump: {'ON' if self.data['pump'] else 'OFF'}"
             )
 
-            # Riwayat sensor
+
             self.history.append({
                 "time": datetime.now().strftime("%H:%M:%S"),
                 "soil_moisture": self.data["soil_moisture"],
@@ -165,5 +163,4 @@ class SmartIrrigation:
             }
 
 
-# Satu instance untuk digunakan oleh website
 irrigation = SmartIrrigation()
