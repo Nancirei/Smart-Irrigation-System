@@ -4,7 +4,6 @@ from simulation import irrigation
 
 app = Flask(__name__)
 
-# Memulai simulasi sensor otomatis
 irrigation.start()
 
 
