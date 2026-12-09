@@ -1,0 +1,517 @@
+
+:root {
+    --green: #16834a;
+    --green-dark: #105d36;
+    --green-light: #e8f7ee;
+    --blue: #2585d8;
+    --background: #f5f8f6;
+    --white: #ffffff;
+    --text: #1e3027;
+    --muted: #819087;
+    --border: #e7eee9;
+    --shadow: 0 5px 20px rgba(20, 60, 40, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.topbar {
+    height: 78px;
+    background: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 6%;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    background: var(--green-light);
+    padding: 12px;
+    border-radius: 13px;
+    font-size: 24px;
+}
+
+.brand h2 {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.brand span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #e6a23c;
+    border-radius: 50%;
+}
+
+.container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 35px auto;
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 35px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #105d36, #239b5b);
+    color: white;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    margin-bottom: 12px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    font-size: 13px;
+    opacity: 0.85;
+    line-height: 1.6;
+}
+
+.simulation-label {
+    padding: 10px 16px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.section {
+    margin-bottom: 35px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.live-label,
+.ai-label {
+    color: var(--green);
+    background: var(--green-light);
+    border-radius: 20px;
+    padding: 8px 13px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.device-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.device-card,
+.sensor-card,
+.chart-card,
+.activity-card,
+.control-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 23px;
+    box-shadow: var(--shadow);
+}
+
+.device-card {
+    min-height: 190px;
+    text-align: center;
+    transition: 0.25s;
+}
+
+.device-card:hover,
+.sensor-card:hover {
+    transform: translateY(-3px);
+}
+
+.device-icon {
+    font-size: 30px;
+    margin-bottom: 13px;
+}
+
+.device-card h3 {
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.device-card p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.device-value {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.pump-visual {
+    font-size: 24px;
+    font-weight: 800;
+    color: #89958e;
+}
+
+.pump-visual.active {
+    color: var(--green);
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.08); }
+}
+
+.led-visual {
+    color: #9ca8a0;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.led-visual.active {
+    color: #16b957;
+    text-shadow: 0 0 12px #16b957;
+}
+
+.plant-visual {
+    font-size: 52px;
+    margin-bottom: 8px;
+}
+
+.soil-visual {
+    margin: 15px auto 0;
+    background: #806044;
+    border-radius: 8px;
+    height: 22px;
+    width: 80%;
+    position: relative;
+}
+
+.soil-visual span {
+    position: absolute;
+    left: 44%;
+    top: -35px;
+    font-size: 28px;
+}
+
+.soil-line {
+    width: 100%;
+    height: 100%;
+    background: rgba(100, 70, 40, 0.2);
+    border-radius: 8px;
+}
+
+.lcd-screen {
+    background: #183d32;
+    color: #8fffa8;
+    border-radius: 7px;
+    padding: 13px 5px;
+    font-size: 11px;
+    font-family: monospace;
+    overflow-wrap: anywhere;
+}
+
+.control-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.mode-control label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.mode-control select {
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    min-width: 190px;
+    font-family: inherit;
+    background: #fff;
+}
+
+.pump-control {
+    display: flex;
+    gap: 10px;
+}
+
+.pump-control button {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 24px;
+    color: white;
+    font-weight: 700;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pump-control button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.btn-on {
+    background: var(--green);
+}
+
+.btn-off {
+    background: #dc5555;
+}
+
+#controlMessage {
+    width: 100%;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.sensor-card {
+    min-height: 155px;
+}
+
+.sensor-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.sensor-card strong {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.sensor-card small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.progress {
+    height: 6px;
+    background: #edf1ee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress div {
+    height: 100%;
+    width: 0%;
+    background: var(--green);
+    border-radius: 20px;
+    transition: width 0.5s;
+}
+
+.ai-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    background: linear-gradient(120deg, #e9f7ee, #f1f8ff);
+    border: 1px solid #d9eee0;
+    padding: 27px;
+    border-radius: 16px;
+}
+
+.ai-icon {
+    font-size: 40px;
+}
+
+.ai-content h2 {
+    margin: 8px 0;
+    font-size: 23px;
+    color: var(--green-dark);
+}
+
+.ai-content p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #53675b;
+}
+
+.muted {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.confidence {
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+.confidence strong {
+    color: var(--green);
+}
+
+.chart-card {
+    height: 340px;
+}
+
+.activity-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.activity-item {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-time {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 65px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 850px) {
+    .device-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sensor-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .topbar {
+        padding: 0 5%;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .device-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .device-card {
+        padding: 15px 8px;
+    }
+
+    .sensor-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .sensor-card {
+        padding: 15px;
+    }
+
+    .control-panel {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .pump-control button {
+        flex: 1;
+        padding: 13px 10px;
+    }
+
+    .ai-panel {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .chart-card {
+        padding: 12px;
+        height: 280px;
+    }
+}
