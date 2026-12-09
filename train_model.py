@@ -8,11 +8,9 @@ from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import accuracy_score, classification_report
 
-# Membuat folder jika belum tersedia
 os.makedirs("dataset", exist_ok=True)
 os.makedirs("models", exist_ok=True)
 
-# Membuat dataset simulasi
 np.random.seed(42)
 
 jumlah_data = 1500
@@ -44,7 +42,6 @@ data = pd.DataFrame({
 
 data.to_csv("dataset/irrigation_data.csv", index=False)
 
-# Memisahkan fitur dan target
 X = data[[
     "soil_moisture",
     "temperature",
@@ -53,7 +50,6 @@ X = data[[
 
 y = data["decision"]
 
-# Membagi data training dan testing
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -62,20 +58,16 @@ X_train, X_test, y_train, y_test = train_test_split(
     stratify=y
 )
 
-# Membuat model Decision Tree
 model = DecisionTreeClassifier(
     max_depth=5,
     random_state=42
 )
 
-# Melatih model
 model.fit(X_train, y_train)
 
-# Menguji model
 predictions = model.predict(X_test)
 accuracy = accuracy_score(y_test, predictions)
 
-# Menyimpan model AI
 joblib.dump(model, "models/irrigation_model.pkl")
 
 print("===================================")
