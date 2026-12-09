@@ -15,8 +15,6 @@ def load_model():
 
     return joblib.load(MODEL_PATH)
 
-
-# Model hanya dimuat satu kali
 model = load_model()
 
 
