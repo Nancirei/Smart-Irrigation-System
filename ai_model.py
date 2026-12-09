@@ -3,7 +3,9 @@ import os
 import joblib
 import pandas as pd
 
-MODEL_PATH = "models/irrigation_model.pkl"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "models", "irrigation_model.pkl")
+
 
 def load_model():
     if not os.path.exists(MODEL_PATH):
@@ -14,9 +16,11 @@ def load_model():
     return joblib.load(MODEL_PATH)
 
 
-def predict_irrigation(soil_moisture, temperature, air_humidity):
-    model = load_model()
+# Model hanya dimuat satu kali
+model = load_model()
 
+
+def predict_irrigation(soil_moisture, temperature, air_humidity):
     input_data = pd.DataFrame([{
         "soil_moisture": soil_moisture,
         "temperature": temperature,
@@ -24,9 +28,9 @@ def predict_irrigation(soil_moisture, temperature, air_humidity):
     }])
 
     prediction = model.predict(input_data)[0]
-
     probabilities = model.predict_proba(input_data)[0]
-    confidence = round(max(probabilities) * 100, 2)
+
+    confidence = float(round(max(probabilities) * 100, 2))
 
     reasons = {
         "NEED WATER": (
@@ -44,7 +48,7 @@ def predict_irrigation(soil_moisture, temperature, air_humidity):
     }
 
     return {
-        "decision": prediction,
+        "decision": str(prediction),
         "confidence": confidence,
-        "reason": reasons[prediction]
+        "reason": reasons[str(prediction)]
     }
